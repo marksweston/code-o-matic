@@ -1,24 +1,11 @@
-require 'cli/ui'
-require 'cli/kit'
+require "ruby_llm"
+require 'pry'
 
-CLI::UI::StdoutRouter.enable
+RubyLLM.models.refresh!
 
-module CodeOMatic
-  TOOL_NAME = 'codeomatic'
-  ROOT      = File.expand_path('../..', __FILE__)
-  LOG_FILE  = '/tmp/codeomatic.log'
-
-  autoload(:EntryPoint, 'codeomatic/entry_point')
-  autoload(:Commands,   'codeomatic/commands')
-
-  Config = CLI::Kit::Config.new(tool_name: TOOL_NAME)
-  Command = CLI::Kit::BaseCommand
-
-  Executor = CLI::Kit::Executor.new(log_file: LOG_FILE)
-  Resolver = CLI::Kit::Resolver.new(
-    tool_name: TOOL_NAME,
-    command_registry: CodeOMatic::Commands::Registry
-  )
-
-  ErrorHandler = CLI::Kit::ErrorHandler.new(log_file: LOG_FILE)
+RubyLLM.configure do |config|
+  config.gemini_api_key = ENV["GEMINI_API_KEY"]
+  config.default_model = "gemini-2.5-pro"
 end
+
+Agent.new.run

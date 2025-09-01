@@ -1,17 +1,11 @@
 #!/usr/bin/env ruby
 
-Encoding.default_external = Encoding::UTF_8
-Encoding.default_internal = Encoding::UTF_8
-
-unshift_path = ->(path) {
-  p = File.expand_path("../../#{path}", __FILE__)
-  $LOAD_PATH.unshift(p) unless $LOAD_PATH.include?(p)
-}
-unshift_path.call('lib')
-
 require 'bundler/setup'
-require 'code_o_matic'
+require_relative '../db/setup'
+require_relative '../lib/codeomatic/agent'
+require_relative '../lib/codeomatic/read_file'
+require_relative '../lib/codeomatic/list_files'
+require_relative '../lib/codeomatic/edit_file'
+require_relative '../lib/codeomatic/run_shell_command'
 
-exit(CodeOMatic::ErrorHandler.call do
-  CodeOMatic::EntryPoint.call(ARGV.dup)
-end)
+require_relative '../lib/code_o_matic'
