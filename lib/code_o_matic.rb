@@ -1,6 +1,3 @@
-require "ruby_llm"
-require 'pry'
-
 RubyLLM.models.refresh!
 
 RubyLLM.configure do |config|

@@ -1,7 +1,16 @@
 #!/usr/bin/env ruby
 
 require 'bundler/setup'
+require 'active_support/concern'
+require "ruby_llm"
+require "ruby_llm/active_record/acts_as"
+require 'pry'
+
 require_relative '../db/setup'
+
+require_relative '../lib/codeomatic/models/chat'
+require_relative '../lib/codeomatic/models/message'
+require_relative '../lib/codeomatic/models/tool_call'
 require_relative '../lib/codeomatic/agent'
 require_relative '../lib/codeomatic/read_file'
 require_relative '../lib/codeomatic/list_files'

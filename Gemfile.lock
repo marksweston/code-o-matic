@@ -90,7 +90,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  activerecord
+  activerecord (~> 8.0)
   pry
   ruby_llm
   sqlite3

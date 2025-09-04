@@ -2,6 +2,6 @@ source 'https://rubygems.org'
 
 gem "ruby_llm"
 gem "sqlite3"
-gem "activerecord"
+gem "activerecord", "~> 8.0"
 gem "pry"
 

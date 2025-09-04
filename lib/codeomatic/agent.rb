@@ -7,8 +7,9 @@ class Agent
     Tools::EditFile,
     Tools::RunShellCommand,
   ]
+
   def initialize
-    @chat = RubyLLM.chat
+    @chat = Chat.create!
     @chat.with_tools(*Agent.current_toolset)
   end
 
