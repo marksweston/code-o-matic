@@ -15,20 +15,54 @@ class Agent
 
   def run
     puts "Chat with the agent. Type /exit to ... well, exit"
+    puts "Type /resume <chat_id> to resume a previous chat."
     loop do
       print "> "
       user_input = gets.chomp
       if user_input.start_with?("/")
-        command = user_input.split.first
-        case command
-        when "/exit"
-          break
-        else
-          puts "Unknown command: #{command}"
-        end
+        command_result = handle_command(user_input)
+        break if command_result == :exit
       else
-        response = @chat.ask user_input
-        puts response.content
+        handle_chat(user_input)
+      end
+    end
+  end
+
+  private
+
+  def handle_command(user_input)
+    command, argument = user_input.split(" ", 2)
+    case command.downcase
+    when "/exit"
+      exit_command
+    when "/resume"
+      resume_command(argument)
+    else
+      puts "Unknown command: #{command}"
+    end
+  end
+
+  def handle_chat(user_input)
+    response = @chat.ask user_input
+    puts response.content
+  end
+
+  def exit_command
+    puts "Chat ID: #{@chat.id}"
+    :exit
+  end
+
+  def resume_command(arg)
+    if arg.nil?
+      puts "Usage: /resume <chat_id>"
+    else
+      chat_id = arg.to_i
+      if chat = Chat.find_by(id: chat_id)
+        @chat = chat
+        @chat.with_tools(*Agent.current_toolset)
+        puts "Resumed chat ##{chat_id}"
+      else
+        puts "Chat with ID #{chat_id} not found."
       end
     end
   end
