@@ -1,5 +1,4 @@
 # frozen_string_literal: true
-
 class Agent
   def self.current_toolset = [
     Tools::ReadFile,
@@ -11,14 +10,14 @@ class Agent
   def initialize
     @chat = Chat.create!
     @chat.with_tools(*Agent.current_toolset)
+    @chat.with_instructions(Prompts::PersonaAndRole.text)
   end
 
   def run
     puts "Chat with the agent. Type /exit to ... well, exit"
     puts "Type /resume <chat_id> to resume a previous chat."
     loop do
-      print "> "
-      user_input = gets.chomp
+      user_input = Readline.readline("> ", true)
       if user_input.start_with?("/")
         command_result = handle_command(user_input)
         break if command_result == :exit
@@ -49,7 +48,7 @@ class Agent
 
   def exit_command
     puts "Chat ID: #{@chat.id}"
-    :exit
+    return :exit
   end
 
   def resume_command(arg)

@@ -5,6 +5,7 @@ require 'active_support/concern'
 require "ruby_llm"
 require "ruby_llm/active_record/acts_as"
 require 'pry'
+require 'readline'
 
 require_relative '../db/setup'
 
@@ -16,5 +17,6 @@ require_relative '../lib/codeomatic/read_file'
 require_relative '../lib/codeomatic/list_files'
 require_relative '../lib/codeomatic/edit_file'
 require_relative '../lib/codeomatic/run_shell_command'
+require_relative '../lib/codeomatic/prompts/persona_and_role.rb'
 
 require_relative '../lib/code_o_matic'
