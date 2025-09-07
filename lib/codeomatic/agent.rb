@@ -14,14 +14,22 @@ class Agent
   end
 
   def run
-    puts "Chat with the agent. Type 'exit' to ... well, exit"
+    puts "Chat with the agent. Type /exit to ... well, exit"
     loop do
       print "> "
       user_input = gets.chomp
-      break if user_input == "exit"
-
-      response = @chat.ask user_input
-      puts response.content
+      if user_input.start_with?("/")
+        command = user_input.split.first
+        case command
+        when "/exit"
+          break
+        else
+          puts "Unknown command: #{command}"
+        end
+      else
+        response = @chat.ask user_input
+        puts response.content
+      end
     end
   end
 end
