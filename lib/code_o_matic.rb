@@ -5,6 +5,7 @@ RubyLLM.configure do |config|
   config.log_level = :debug
 end
 
-RubyLLM::Models.refresh!
+RubyLLM.models.refresh!
+Model.refresh!
 
 Agent.new.run
