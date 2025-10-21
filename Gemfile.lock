@@ -40,6 +40,7 @@ GEM
       faraday (~> 2.0)
     i18n (1.14.7)
       concurrent-ruby (~> 1.0)
+    io-console (0.8.1)
     json (2.15.0)
     logger (1.7.0)
     marcel (1.1.0)
@@ -51,7 +52,9 @@ GEM
     pry (0.15.2)
       coderay (~> 1.1)
       method_source (~> 1.0)
-    ruby_llm (1.6.4)
+    reline (0.6.2)
+      io-console (~> 0.5)
+    ruby_llm (1.8.2)
       base64
       event_stream_parser (~> 1)
       faraday (>= 1.10.0)
@@ -92,7 +95,8 @@ PLATFORMS
 DEPENDENCIES
   activerecord (~> 8.0)
   pry
-  ruby_llm (~> 1.6.4)
+  reline
+  ruby_llm (~> 1.8.0)
   sqlite3
 
 BUNDLED WITH
