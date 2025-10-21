@@ -40,9 +40,9 @@ GEM
       faraday (~> 2.0)
     i18n (1.14.7)
       concurrent-ruby (~> 1.0)
-    json (2.13.2)
+    json (2.15.0)
     logger (1.7.0)
-    marcel (1.0.4)
+    marcel (1.1.0)
     method_source (1.1.0)
     minitest (5.25.5)
     multipart-post (2.4.1)
@@ -92,7 +92,7 @@ PLATFORMS
 DEPENDENCIES
   activerecord (~> 8.0)
   pry
-  ruby_llm
+  ruby_llm (~> 1.6.4)
   sqlite3
 
 BUNDLED WITH
