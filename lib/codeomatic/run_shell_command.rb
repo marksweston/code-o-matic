@@ -11,11 +11,11 @@ module Tools
       puts "AI wants to execute the following shell command: '#{command}'"
       print "Do you want to execute it? (y/n) "
       response = gets.chomp
-      return { error: "User declined to execute the command" } unless response == "y"
+      return "Error: User declined to execute the command" unless response == "y"
 
       `#{command}`
     rescue => e
-      { error: e.message }
+      "Error: #{e.message}"
     end
   end
 end

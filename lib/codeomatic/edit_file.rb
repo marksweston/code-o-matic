@@ -16,8 +16,9 @@ module Tools
     def execute(path:, old_str:, new_str:)
       content = File.exist?(path) ? File.read(path) : ""
       File.write(path, content.sub(old_str, new_str))
+      "File updated successfully"
     rescue => e
-      { error: e.message }
+      "Error: #{e.message}"
     end
   end
 end

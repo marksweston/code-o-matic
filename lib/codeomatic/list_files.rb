@@ -11,7 +11,7 @@ module Tools
       Dir.glob(File.join(path, "*"))
          .map { |filename| File.directory?(filename) ? "#{filename}/" : filename }
     rescue => e
-      { error: e.message }
+      "Error: #{e.message}"
     end
   end
 end

@@ -8,7 +8,7 @@ module Tools
     def execute(path:)
       File.read(path)
     rescue => e
-      { error: e.message }
+      "Error: #{e.message}"
     end
   end
 end

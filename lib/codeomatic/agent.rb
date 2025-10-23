@@ -56,8 +56,8 @@ class Agent
       puts "Usage: /resume <chat_id>"
     else
       chat_id = arg.to_i
-      if chat = Chat.find_by(id: chat_id)
-        @chat = chat
+      @chat = Chat.find_by(id: chat_id)
+      if @chat
         @chat.with_tools(*Agent.current_toolset)
         puts "Resumed chat ##{chat_id}"
       else
