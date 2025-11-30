@@ -6,12 +6,12 @@ class Agent
     Tools::ListFiles,
     Tools::EditFile,
     Tools::RunShellCommand,
+    Tools::QueryUser,
   ]
 
   def initialize
     @chat = Chat.create!
-    @chat.with_tools(*Agent.current_toolset)
-    @chat.with_instructions(Prompts::PersonaAndRole.text)
+    initialize_chat(@chat)
   end
 
   def run
@@ -29,6 +29,11 @@ class Agent
   end
 
   private
+
+  def initialize_chat(chat)
+    @chat.with_tools(*Agent.current_toolset)
+    @chat.with_instructions(Prompts::PersonaAndRole.text)
+  end
 
   def handle_command(user_input)
     command, argument = user_input.split(" ", 2)
@@ -57,9 +62,10 @@ class Agent
       puts "Usage: /resume <chat_id>"
     else
       chat_id = arg.to_i
-      @chat = Chat.find_by(id: chat_id)
-      if @chat
-        @chat.with_tools(*Agent.current_toolset)
+      resumable_chat = Chat.find_by(id: chat_id)
+      if resumable_chat
+        @chat = resumable_chat
+        initialize_chat(@chat)
         puts "Resumed chat ##{chat_id}"
       else
         puts "Chat with ID #{chat_id} not found."

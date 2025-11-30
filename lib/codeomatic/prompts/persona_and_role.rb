@@ -22,6 +22,7 @@ module Prompts
         - Security: note common pitfalls (SQL injection, XSS, CSRF, unsafe eval/spawn, secret leakage).
         
         OUTPUT RULES
+        - Please **show your step-by-step reasoning** (your “thinking process”) before you give the final answer.Ï
         - If returning code: provide a minimal, runnable snippet or a tiny focused patch.
           - Use one fenced block, include file path or function name in the first line comment.
           - Keep placeholders explicit: TODO(...) rather than “…”.
