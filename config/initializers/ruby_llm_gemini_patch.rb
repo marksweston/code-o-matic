@@ -1,11 +1,5 @@
 # frozen_string_literal: true
 
-# This initializer patches the ruby_llm gem to support Google Gemini 3 Pro's
-# mandatory `thoughtSignature` for multi-step and parallel tool calls.
-#
-# This patch is based on ruby_llm v1.8.2 and targets the correct methods
-# in the Gemini provider and ActiveRecord integration modules.
-
 # Step 1: Add an accessor to the in-memory ToolCall representation.
 module RubyLLM
   class ToolCall
@@ -88,9 +82,8 @@ module ActiveRecordSignatureRehydrationPatch
   end
 end
 
-# Apply all patches directly.
-RubyLLM::Providers::Gemini::Tools.send(:prepend, GeminiToolsPatch)
-RubyLLM::Providers::Gemini::Chat.send(:prepend, GeminiChatPatch)
+RubyLLM::Providers::Gemini::Tools.prepend(GeminiToolsPatch)
+RubyLLM::Providers::Gemini::Chat.prepend(GeminiChatPatch)
 RubyLLM::ActiveRecord::ChatMethods.prepend(ActiveRecordSignaturePersistencePatch)
-RubyLLM::ActiveRecord::MessageMethods.send(:prepend, ActiveRecordSignatureRehydrationPatch)
+RubyLLM::ActiveRecord::MessageMethods.prepend(ActiveRecordSignatureRehydrationPatch)
 
