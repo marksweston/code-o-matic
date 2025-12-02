@@ -34,27 +34,27 @@ GEM
       logger
     faraday-multipart (1.1.1)
       multipart-post (~> 2.0)
-    faraday-net_http (3.4.1)
-      net-http (>= 0.5.0)
+    faraday-net_http (3.4.2)
+      net-http (~> 0.5)
     faraday-retry (2.3.2)
       faraday (~> 2.0)
     i18n (1.14.7)
       concurrent-ruby (~> 1.0)
     io-console (0.8.1)
-    json (2.15.1)
+    json (2.16.0)
     logger (1.7.0)
     marcel (1.1.0)
     method_source (1.1.0)
     minitest (5.25.5)
     multipart-post (2.4.1)
-    net-http (0.6.0)
-      uri
+    net-http (0.8.0)
+      uri (>= 0.11.1)
     pry (0.15.2)
       coderay (~> 1.1)
       method_source (~> 1.0)
     reline (0.6.2)
       io-console (~> 0.5)
-    ruby_llm (1.8.2)
+    ruby_llm (1.9.1)
       base64
       event_stream_parser (~> 1)
       faraday (>= 1.10.0)
@@ -62,7 +62,9 @@ GEM
       faraday-net_http (>= 1)
       faraday-retry (>= 1)
       marcel (~> 1.0)
+      ruby_llm-schema (~> 0.2.1)
       zeitwerk (~> 2)
+    ruby_llm-schema (0.2.5)
     securerandom (0.4.1)
     sqlite3 (2.7.3-aarch64-linux-gnu)
     sqlite3 (2.7.3-aarch64-linux-musl)
@@ -77,7 +79,7 @@ GEM
     timeout (0.4.3)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
-    uri (1.0.4)
+    uri (1.1.1)
     zeitwerk (2.7.3)
 
 PLATFORMS
@@ -96,7 +98,7 @@ DEPENDENCIES
   activerecord (~> 8.0)
   pry
   reline
-  ruby_llm (~> 1.8.0)
+  ruby_llm (~> 1.9.0)
   sqlite3
 
 BUNDLED WITH
