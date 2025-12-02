@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 class Agent
   def self.current_toolset = [
     Tools::ReadFile,

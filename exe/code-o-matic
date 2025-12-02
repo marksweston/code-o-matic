@@ -7,6 +7,8 @@ require "ruby_llm/active_record/acts_as"
 require 'pry'
 require 'readline'
 
+require_relative '../config/initializers/ruby_llm_gemini_patch.rb'
+
 require_relative '../db/setup'
 
 require_relative '../lib/codeomatic/models/chat'
@@ -21,3 +23,6 @@ require_relative '../lib/codeomatic/run_shell_command'
 require_relative '../lib/codeomatic/prompts/persona_and_role.rb'
 
 require_relative '../lib/code_o_matic'
+
+Agent.new.run
+
