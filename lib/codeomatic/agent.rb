@@ -11,7 +11,7 @@ class Agent
 
   def initialize
     @chat = Chat.create!
-    initialize_chat(@chat)
+    initialize_chat
   end
 
   def run
@@ -30,9 +30,16 @@ class Agent
 
   private
 
-  def initialize_chat(chat)
+  def initialize_chat()
     @chat.with_tools(*Agent.current_toolset)
-    @chat.with_instructions(Prompts::PersonaAndRole.text)
+    @chat.with_instructions(build_instructions)
+  end
+
+  def build_instructions
+    parts = [Prompts::PersonaAndRole.text]
+    agent_config = Prompts::AgentConfig.load
+    parts << agent_config if agent_config
+    parts.join("\n\n")
   end
 
   def handle_command(user_input)
@@ -42,8 +49,23 @@ class Agent
       exit_command
     when "/resume"
       resume_command(argument)
+    when "/reload"
+      reload_command
     else
       puts "Unknown command: #{command}"
+    end
+  end
+
+  def reload_command
+    @chat.with_instructions(build_instructions)
+    puts "Reloaded AGENTS.md configuration."
+    if Prompts::AgentConfig.exists?
+      Prompts::AgentConfig::PATHS.each do |path_fn|
+        path = path_fn.call
+        puts "  - #{path}" if File.exist?(path)
+      end
+    else
+      puts "  (no AGENTS.md files found)"
     end
   end
 
@@ -65,7 +87,7 @@ class Agent
       resumable_chat = Chat.find_by(id: chat_id)
       if resumable_chat
         @chat = resumable_chat
-        initialize_chat(@chat)
+        initialize_chat
         puts "Resumed chat ##{chat_id}"
       else
         puts "Chat with ID #{chat_id} not found."

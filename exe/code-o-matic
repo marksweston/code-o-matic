@@ -20,6 +20,7 @@ require_relative '../lib/codeomatic/edit_file'
 require_relative '../lib/codeomatic/run_shell_command'
 require_relative '../lib/codeomatic/query_user.rb'
 require_relative '../lib/codeomatic/prompts/persona_and_role.rb'
+require_relative '../lib/codeomatic/prompts/agent_config.rb'
 
 require_relative '../lib/code_o_matic'
 
