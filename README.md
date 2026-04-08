@@ -48,6 +48,9 @@ This app is for developers who want a terminal-based coding assistant, especiall
 - The default configured model is `moonshotai/kimi-k2.5`.
 - Chat history is stored in the local SQLite database `code_o_matic_1337.sqlite3`.
 - Logs are written to `logs/ruby_llm.log` and `logs/active_record.log`.
+- Prompt context is assembled in the local `Chat#to_llm` override, not deep inside provider code.
+- By default, `codeomatic` replays all system messages plus the last 12 conversation turns.
+- You can change this without code changes by setting `CODEOMATIC_CONTEXT_POLICY=all` or `CODEOMATIC_CONTEXT_TURNS=<n>`.
 
 ## How It Works
 

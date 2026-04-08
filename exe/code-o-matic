@@ -9,6 +9,7 @@ require 'readline'
 
 require_relative '../db/setup'
 
+require_relative '../lib/codeomatic/context_policy'
 require_relative '../lib/codeomatic/models/chat'
 require_relative '../lib/codeomatic/models/message'
 require_relative '../lib/codeomatic/models/tool_call'
@@ -25,4 +26,3 @@ require_relative '../lib/codeomatic/prompts/agent_config.rb'
 require_relative '../lib/code_o_matic'
 
 Agent.new.run
-
