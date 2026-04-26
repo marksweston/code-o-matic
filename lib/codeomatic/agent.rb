@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
 class Agent
-  def self.current_toolset = [
+  def self.base_toolset = [
     Tools::ReadFile,
     Tools::ListFiles,
     Tools::EditFile,
     Tools::RunShellCommand,
     Tools::QueryUser,
-  ]
+  ].freeze
 
   def initialize
     @chat = Chat.create!
@@ -31,8 +31,15 @@ class Agent
   private
 
   def initialize_chat()
-    @chat.with_tools(*Agent.current_toolset)
+    @chat.with_tools(*current_toolset)
     @chat.with_instructions(build_instructions)
+  end
+
+  def current_toolset
+    Agent.base_toolset + [
+      Tools::Workbench.new(chat: @chat),
+      Tools::WorkbenchState.new(chat: @chat)
+    ]
   end
 
   def build_instructions

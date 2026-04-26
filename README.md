@@ -14,6 +14,7 @@ This app is for developers who want a terminal-based coding assistant, especiall
 - Loads instructions from built-in prompts plus local `AGENTS.md` files.
 - Persists chats, messages, tool calls, and model metadata in SQLite.
 - Exposes built-in tools for reading files, listing files, editing files, running shell commands, and querying the user.
+- Exposes a persistent `workbench` tool for writing Ruby code in a per-chat environment outside the main transcript.
 
 ## Getting Started
 
@@ -51,6 +52,7 @@ This app is for developers who want a terminal-based coding assistant, especiall
 - Prompt context is assembled in the local `Chat#order_messages_for_llm` override, which RubyLLM calls while rebuilding prompt history for each completion.
 - By default, `codeomatic` replays all system messages plus the last 12 conversation turns.
 - You can change this without code changes by setting `CODEOMATIC_CONTEXT_POLICY=all` or `CODEOMATIC_CONTEXT_TURNS=<n>`.
+- The workbench persists its own notebook/event log and rebuilds on `/resume` by replaying prior cells on a best-effort basis.
 
 ## How It Works
 
@@ -58,6 +60,11 @@ This app is for developers who want a terminal-based coding assistant, especiall
 - `Agent` owns the REPL loop, command handling, and chat initialization.
 - Prompt content comes from the built-in persona plus `AGENTS.md` files in the repo root and `~/.config/code-o-matic/AGENTS.md` when present.
 - Persistence is handled through ActiveRecord models backed by SQLite and RubyLLM's ActiveRecord helpers.
+- The workbench stores durable artifacts and event history in its own ActiveRecord tables linked to each chat.
+
+## Workbench Plan
+
+- The agreed MVP workbench plan is saved at `docs/workbench-mvp-plan.md`.
 
 ## Repo Gaps
 

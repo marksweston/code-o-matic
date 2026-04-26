@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_04_06_000000) do
+ActiveRecord::Schema[8.0].define(version: 2026_04_19_000000) do
   create_table "chats", force: :cascade do |t|
     t.string "model_id"
     t.datetime "created_at", null: false
@@ -80,6 +80,37 @@ ActiveRecord::Schema[8.0].define(version: 2026_04_06_000000) do
     t.index ["tool_call_id"], name: "index_tool_calls_on_tool_call_id"
   end
 
+  create_table "workbench_events", force: :cascade do |t|
+    t.integer "workbench_session_id", null: false
+    t.integer "position", null: false
+    t.text "code", null: false
+    t.string "status", null: false
+    t.text "stdout_preview"
+    t.text "stderr_preview"
+    t.text "result_preview"
+    t.string "result_class"
+    t.string "error_class"
+    t.text "error_message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["workbench_session_id", "position"], name: "index_workbench_events_on_workbench_session_id_and_position", unique: true
+    t.index ["workbench_session_id"], name: "index_workbench_events_on_workbench_session_id"
+  end
+
+  create_table "workbench_sessions", force: :cascade do |t|
+    t.integer "chat_id", null: false
+    t.string "workspace_root", null: false
+    t.json "artifacts", default: {}
+    t.string "replay_status", default: "fresh", null: false
+    t.text "last_replay_error"
+    t.datetime "last_replayed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_id"], name: "index_workbench_sessions_on_chat_id", unique: true
+  end
+
   add_foreign_key "messages", "chats"
   add_foreign_key "tool_calls", "messages"
+  add_foreign_key "workbench_events", "workbench_sessions"
+  add_foreign_key "workbench_sessions", "chats"
 end
