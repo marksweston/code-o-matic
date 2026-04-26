@@ -22,8 +22,12 @@ module Tools
       5. Use `sub_llm(prompt, context: slice)` for focused recursive analysis
       6. Return concise conclusions to chat instead of raw dumps
 
+      For broad audits or multi-lens reviews, split the task into focused subproblems. Prepare exact source-backed slices and use `sub_llm(...)` where that will improve accuracy.
+
       Prefer source-faithful analysis. If you need to critique or compare code, read the actual files into Ruby values and work from those exact values. Do not reconstruct long code excerpts, prompt text, or API details from memory when you can inspect the real source.
+      Do not treat a failed pattern search as evidence that a method, parameter, or DSL field is missing. Inspect the saved source directly before making that claim.
       Do not use stdout as a storage channel. Unless the user explicitly asks to see raw source, avoid printing full files, full prompts, long directory listings, artifact bodies, or other large raw data.
+      When `sub_llm` returns analysis, keep the full result in a Ruby value or artifact and print only a short summary unless the user explicitly asked for the full recursive output.
       If a review claim depends on a specific detail, reopen the source or inspect the saved artifact before making the claim.
 
       After using this tool, deliver your conclusions in the normal chat response. Do not assume workbench output itself is the final user-facing answer.
