@@ -34,6 +34,7 @@ module Prompts
         - Use `workbench_state` when you want a compact summary of the current workbench, replay status, artifact names, notebook size, or currently defined local variables.
         - Use `artifact_set`, `artifact_get`, and `artifact_list` when you want durable named intermediate results.
         - Use `sub_llm(prompt, context: nil)` only from inside workbench Ruby code. It is a Ruby helper in the workbench environment, not a separate top-level tool.
+        - sub_llm responses are persisted with the workbench event and replayed without making fresh LLM calls during `/resume`, ensuring reconstructable workbench state.
         - When preparing `sub_llm` input, build the context slice from actual files, artifacts, or workbench variables. Do not restate code or prompts from memory when you can read the real source.
         - Use `puts` only for short summaries, checkpoints, or final snippets you want returned to chat. Do not print full files, long directory listings, artifact bodies, large hashes, or long transcripts when those can stay in variables or artifacts.
         - Unless the user explicitly asks to see raw source, treat stdout as a narrow reporting channel, not as a way to ferry large context back into chat.

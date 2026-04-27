@@ -8,6 +8,11 @@ module Codeomatic
                class_name: "Codeomatic::WorkbenchSession",
                foreign_key: :workbench_session_id
 
+    has_many :sub_llm_calls,
+             class_name: "Codeomatic::WorkbenchSubLLMCall",
+             foreign_key: :workbench_event_id,
+             dependent: :destroy
+
     validates :position, presence: true
     validates :code, presence: true
     validates :status, presence: true

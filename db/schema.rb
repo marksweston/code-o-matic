@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_04_19_000000) do
+ActiveRecord::Schema[8.0].define(version: 2026_04_20_000000) do
   create_table "chats", force: :cascade do |t|
     t.string "model_id"
     t.datetime "created_at", null: false
@@ -109,8 +109,20 @@ ActiveRecord::Schema[8.0].define(version: 2026_04_19_000000) do
     t.index ["chat_id"], name: "index_workbench_sessions_on_chat_id", unique: true
   end
 
+  create_table "workbench_sub_llm_calls", force: :cascade do |t|
+    t.integer "workbench_event_id", null: false
+    t.integer "call_index", null: false
+    t.text "prompt", null: false
+    t.text "response", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["workbench_event_id", "call_index"], name: "index_sub_llm_calls_on_event_and_index", unique: true
+    t.index ["workbench_event_id"], name: "index_workbench_sub_llm_calls_on_workbench_event_id"
+  end
+
   add_foreign_key "messages", "chats"
   add_foreign_key "tool_calls", "messages"
   add_foreign_key "workbench_events", "workbench_sessions"
   add_foreign_key "workbench_sessions", "chats"
+  add_foreign_key "workbench_sub_llm_calls", "workbench_events"
 end
